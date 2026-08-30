@@ -36,7 +36,7 @@ reasoning is written where the decision is:
 [`mailbox-launcher.sh#L61-L96`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.4/packaging/mailbox-launcher.sh#L61-L96)).
 The engine keeps no profile: the web view's data and cache directories point at a scratch
 path (the GTK fallback uses an ephemeral data manager outright —
-[`ReadingPaneBody.cs`, `OnEnvironmentRequested`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.4/src/Mailbox.App/Views/ReadingPaneBody.cs#L594-L621)),
+[`ReadingPaneBody.cs`, `OnEnvironmentRequested`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.4/src/Mailbox.App/Views/ReadingPaneBody.cs#L619-L646)),
 and message content needs no JavaScript of its own to display.
 
 **Check it yourself:** with a message open, `pgrep -a WPEWebProcess`, then compare
