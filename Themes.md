@@ -35,14 +35,13 @@ Themes on addons.mozilla.org are **made and uploaded by their authors** — not 
 and not by Mozilla in most cases. Before installing one, Mailbox tells you this and names
 the theme's licence, and it is worth taking seriously:
 
-- A Firefox static theme contains **colours and images only** — no code runs. Animated
-  themes (GIF or APNG) keep their animation: each frame is decoded and freshly re-encoded
-  before it touches disk, like every other image. Mailbox
-  additionally re-encodes every image through its own decoder before anything touches disk,
-  refuses archives that are oversized or try to escape their folder, and maps only a small,
-  fixed set of colours. That limits what a hostile file can do, but no download from the
-  internet is ever entirely without risk — **install only themes you trust**, exactly as
-  you would any other file you download.
+- A Firefox static theme contains **colours and images only** — no code runs. Mailbox
+  additionally re-encodes every image through its own decoder before anything touches disk
+  — animated themes included, frame by frame, and they keep their animation — refuses
+  archives that are oversized or try to escape their folder, and maps only a small, fixed
+  set of colours. That limits what a hostile file can do, but no download from the internet
+  is ever entirely without risk — **install only themes you trust**, exactly as you would
+  any other file you download.
 - Licences vary: many themes are Creative Commons, some reserve all rights. Installing a
   theme for your own use on your own machine is ordinary use of a file you lawfully
   obtained; Mailbox never redistributes it anywhere.
