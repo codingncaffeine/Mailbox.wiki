@@ -20,7 +20,7 @@ returns, and the sanitizer sits inside it — not beside it where a caller could
   the hosts that wanted to be fetched, and allowing a sender is a per-sender decision that
   never carries to the next message.
 - The document is loaded with a base of `about:blank`
-  ([`ReadingPaneBody.cs#L747-L749`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.App/Views/ReadingPaneBody.cs#L747-L749)),
+  ([`ReadingPaneBody.cs#L764-L766`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.App/Views/ReadingPaneBody.cs#L764-L766)),
   so a relative reference that survived sanitizing resolves to nowhere.
 
 **Check it yourself:** send yourself an HTML message with a remote `<img>`. The image does
@@ -36,7 +36,7 @@ reasoning is written where the decision is:
 [`mailbox-launcher.sh#L70-L105`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/packaging/mailbox-launcher.sh#L70-L105)).
 The engine keeps no profile: the web view's data and cache directories point at a scratch
 path (the GTK fallback uses an ephemeral data manager outright —
-[`ReadingPaneBody.cs`, `OnEnvironmentRequested`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.App/Views/ReadingPaneBody.cs#L619-L646)),
+[`ReadingPaneBody.cs`, `OnEnvironmentRequested`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.App/Views/ReadingPaneBody.cs#L636-L663)),
 and message content needs no JavaScript of its own to display.
 
 **Check it yourself:** with a message open, `pgrep -a WPEWebProcess`, then compare
@@ -119,7 +119,7 @@ nothing; your keyring tool (e.g. KWalletManager, Seahorse) shows the entries.
   the same one whose refusals the bar reports — never by the engine on its own initiative.
 - DKIM verification resolves selector records through the resolver; signatures are checked
   as mail arrives, never as it is drawn, so drawing a message causes no lookups
-  (the receiver owns the verifier: [`App.axaml.cs#L717-L720`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.App/App.axaml.cs#L717-L720)).
+  (the receiver owns the verifier: [`App.axaml.cs#L724-L727`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.App/App.axaml.cs#L724-L727)).
 
 **Check it yourself:** run the application with no accounts configured and watch `ss -tp` —
 nothing connects. Add an account: the connections are your mail servers.
@@ -131,7 +131,7 @@ costs one account. Settings are JSON under `$XDG_CONFIG_HOME/mailbox/`; logs und
 `$XDG_STATE_HOME/mailbox/logs`, five runs kept. Protocol wire logs — which are your mail —
 are **off** unless `MAILBOX_PROTOCOL_LOG` asks, and when they are on they are written under
 the state directory rather than `/tmp`, because `/tmp` is world-readable on a shared machine
-([`App.axaml.cs#L697-L701`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.App/App.axaml.cs#L697-L701)).
+([`App.axaml.cs#L704-L708`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.App/App.axaml.cs#L704-L708)).
 
 ## Layer 7 — the supply chain and the artifacts
 
