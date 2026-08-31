@@ -64,7 +64,7 @@ and user namespaces.
 Just as important is what is **deliberately off**, because a wall that breaks the engine's
 own sandbox makes the application less defended, not more. Each exception is documented
 beside the property it relaxes
-([`#L61-L96`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/packaging/mailbox-launcher.sh#L70-L105)):
+([`#L70-L105`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/packaging/mailbox-launcher.sh#L70-L105)):
 
 - `MemoryDenyWriteExecute` — the .NET JIT needs W^X mappings; the runtime aborts without them.
 - `RestrictNamespaces` — the engine builds its sandbox out of namespaces; taking them away
