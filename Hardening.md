@@ -7,20 +7,20 @@ says they are — or at a check you can run on your own machine.
 
 Every HTML body passes through the sanitizer before the rendering engine ever sees a byte of
 it. There is no second path: the reading pane and the message window both render only what
-[`MessageRenderer`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.5/src/Mailbox.Rendering/MessageRenderer.cs)
+[`MessageRenderer`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.Rendering/MessageRenderer.cs)
 returns, and the sanitizer sits inside it — not beside it where a caller could forget it.
 
-- [`HtmlSanitizer.cs`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.5/src/Mailbox.Rendering/HtmlSanitizer.cs)
+- [`HtmlSanitizer.cs`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.Rendering/HtmlSanitizer.cs)
   rebuilds the document, keeping an allow-listed subset; scripts, event handlers, forms and
   frames do not survive it.
-- [`CssScrubber.cs`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.5/src/Mailbox.Rendering/CssScrubber.cs)
+- [`CssScrubber.cs`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.Rendering/CssScrubber.cs)
   does the same for styles, which are their own exfiltration channel (remote `url()`
   fetches).
 - Remote images and stylesheets are stripped by default and counted; the pane's bar reports
   the hosts that wanted to be fetched, and allowing a sender is a per-sender decision that
   never carries to the next message.
 - The document is loaded with a base of `about:blank`
-  ([`ReadingPaneBody.cs#L747-L749`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.5/src/Mailbox.App/Views/ReadingPaneBody.cs#L747-L749)),
+  ([`ReadingPaneBody.cs#L747-L749`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.App/Views/ReadingPaneBody.cs#L747-L749)),
   so a relative reference that survived sanitizing resolves to nowhere.
 
 **Check it yourself:** send yourself an HTML message with a remote `<img>`. The image does
@@ -33,10 +33,10 @@ Rendering is done by WPE WebKit out of process. The web process runs inside WebK
 bubblewrap sandbox — namespaces, seccomp, a private filesystem view — and the launcher below
 deliberately leaves that sandbox intact rather than trading it for the outer one (the
 reasoning is written where the decision is:
-[`mailbox-launcher.sh#L61-L96`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.5/packaging/mailbox-launcher.sh#L61-L96)).
+[`mailbox-launcher.sh#L70-L105`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/packaging/mailbox-launcher.sh#L70-L105)).
 The engine keeps no profile: the web view's data and cache directories point at a scratch
 path (the GTK fallback uses an ephemeral data manager outright —
-[`ReadingPaneBody.cs`, `OnEnvironmentRequested`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.5/src/Mailbox.App/Views/ReadingPaneBody.cs#L619-L646)),
+[`ReadingPaneBody.cs`, `OnEnvironmentRequested`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.App/Views/ReadingPaneBody.cs#L619-L646)),
 and message content needs no JavaScript of its own to display.
 
 **Check it yourself:** with a message open, `pgrep -a WPEWebProcess`, then compare
@@ -46,9 +46,9 @@ and user namespaces.
 ## Layer 3 — the whole application inside a hardened unit
 
 `/usr/bin/mailbox` is not the binary. It is a readable shell script —
-[`packaging/mailbox-launcher.sh`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.5/packaging/mailbox-launcher.sh)
+[`packaging/mailbox-launcher.sh`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/packaging/mailbox-launcher.sh)
 — that starts the application in a transient systemd user unit
-([the exec block, `#L99-L121`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.5/packaging/mailbox-launcher.sh#L99-L121)):
+([the exec block, `#L108-L131`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/packaging/mailbox-launcher.sh#L108-L131)):
 
 | Property | What it holds |
 |---|---|
@@ -64,7 +64,7 @@ and user namespaces.
 Just as important is what is **deliberately off**, because a wall that breaks the engine's
 own sandbox makes the application less defended, not more. Each exception is documented
 beside the property it relaxes
-([`#L61-L96`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.5/packaging/mailbox-launcher.sh#L61-L96)):
+([`#L61-L96`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/packaging/mailbox-launcher.sh#L70-L105)):
 
 - `MemoryDenyWriteExecute` — the .NET JIT needs W^X mappings; the runtime aborts without them.
 - `RestrictNamespaces` — the engine builds its sandbox out of namespaces; taking them away
@@ -102,7 +102,7 @@ debugging, and sessions without a systemd user manager run unconfined rather tha
 Passwords go to the desktop keyring over Secret Service, through `secret-tool`, and there is
 **no file fallback by design**: if no keyring answers, the store keeps credentials only in
 memory for the session rather than inventing a file format
-([`CredentialStore.cs#L226`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.5/src/Mailbox.Protocols/CredentialStore.cs#L226)
+([`CredentialStore.cs#L226`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.Protocols/CredentialStore.cs#L226)
 is the decision; `SecretServiceStore` above it is the keyring half). OAuth refresh tokens go
 to the keyring; access tokens are never written anywhere.
 
@@ -113,13 +113,13 @@ nothing; your keyring tool (e.g. KWalletManager, Seahorse) shows the entries.
 
 - No telemetry, no crash reporting, no phoning home. The one outbound feature that is not
   your mail — the update check
-  ([`UpdateCheck.cs`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.5/src/Mailbox.App/UpdateCheck.cs))
+  ([`UpdateCheck.cs`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.App/UpdateCheck.cs))
   — is **off by default** and asks GitHub for a version number when you turn it on.
 - Remote images, when you allow a sender, are fetched through one controlled HTTP client —
   the same one whose refusals the bar reports — never by the engine on its own initiative.
 - DKIM verification resolves selector records through the resolver; signatures are checked
   as mail arrives, never as it is drawn, so drawing a message causes no lookups
-  (the receiver owns the verifier: [`App.axaml.cs#L717-L720`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.5/src/Mailbox.App/App.axaml.cs#L717-L720)).
+  (the receiver owns the verifier: [`App.axaml.cs#L717-L720`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.App/App.axaml.cs#L717-L720)).
 
 **Check it yourself:** run the application with no accounts configured and watch `ss -tp` —
 nothing connects. Add an account: the connections are your mail servers.
@@ -131,20 +131,20 @@ costs one account. Settings are JSON under `$XDG_CONFIG_HOME/mailbox/`; logs und
 `$XDG_STATE_HOME/mailbox/logs`, five runs kept. Protocol wire logs — which are your mail —
 are **off** unless `MAILBOX_PROTOCOL_LOG` asks, and when they are on they are written under
 the state directory rather than `/tmp`, because `/tmp` is world-readable on a shared machine
-([`App.axaml.cs#L697-L701`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.5/src/Mailbox.App/App.axaml.cs#L697-L701)).
+([`App.axaml.cs#L697-L701`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/src/Mailbox.App/App.axaml.cs#L697-L701)).
 
 ## Layer 7 — the supply chain and the artifacts
 
 - Dependency auditing runs at **every build**: `NuGetAudit` in `all` mode at `low` severity
-  ([`Directory.Build.props#L16-L18`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.5/Directory.Build.props#L16-L18)),
+  ([`Directory.Build.props#L16-L18`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/Directory.Build.props#L16-L18)),
   so a known advisory in any package, direct or transitive, fails the restore — locally and
   in CI.
 - The `.deb` is verified in a clean `debian:trixie` container before release
-  ([`packaging/test-deb.sh`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.5/packaging/test-deb.sh)):
+  ([`packaging/test-deb.sh`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/packaging/test-deb.sh)):
   the install must resolve, a full `ldd` sweep of every shipped ELF must come back with
   nothing missing, and the binary must start to the point of asking for a display.
 - The AUR package pins the release tarball's SHA-256
-  ([`packaging/aur/PKGBUILD`](https://github.com/codingncaffeine/Mailbox/blob/v0.0.5/packaging/aur/PKGBUILD)).
+  ([`packaging/aur/PKGBUILD`](https://github.com/codingncaffeine/Mailbox/blob/v0.5.0/packaging/aur/PKGBUILD)).
 - S/MIME and OpenPGP ship **disabled**. Cryptography that runs before anyone asked for it is
   attack surface; nothing signs, encrypts, decrypts or verifies until it is turned on.
 
