@@ -9,6 +9,10 @@ and a `.deb`, with an AUR `PKGBUILD` in the tree —
 
 ## Pages
 
+- **[Themes](Themes)** — the theme engine in short: backgrounds, palettes, the editor, the
+  importer and the in-app theme browser — and the plain words about community themes: what
+  they are, what Mailbox does and does not do with them, their licences, and exactly what
+  touches the network (only the browser, only while it is open).
 - **[Hardening](Hardening)** — how the application defends itself, layer by layer: the
   sanitizer in front of the rendering engine, the engine's own sandbox, the systemd unit the
   launcher confines everything in, credentials, what leaves the machine, and the supply
