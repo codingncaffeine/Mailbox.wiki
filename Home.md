@@ -9,6 +9,10 @@ and a `.deb`, with an AUR `PKGBUILD` in the tree —
 
 ## Pages
 
+- **[Keyboard shortcuts](Keyboard-shortcuts)** — every shortcut the application ships with,
+  by window and by module, and the keys each surface answers itself: the arrows through a
+  calendar grid, Tab through a day's appointments, the ends of a list. Generated from the
+  command catalogue, so it is what the application does rather than what somebody remembered.
 - **[Themes](Themes)** — the theme engine in short: backgrounds, palettes, the editor, the
   importer and the in-app theme browser — and the plain words about community themes: what
   they are, what Mailbox does and does not do with them, their licences, and exactly what
