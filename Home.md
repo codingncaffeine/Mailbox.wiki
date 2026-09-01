@@ -7,7 +7,26 @@ set, the build instructions and the packaging story. Releases ship a self-contai
 and a `.deb`, with an AUR `PKGBUILD` in the tree —
 [latest release](https://github.com/codingncaffeine/Mailbox/releases/latest).
 
-## Pages
+## The modules
+
+One page each: what the module is for, the views it offers, and the handful of things people
+actually go looking for.
+
+- **[Mail](Mail)** (`Ctrl+1`) — the three views, the search grammar, rules that keep running while
+  your machine is off, junk, Undo Send, and sending as more than one address.
+- **[Calendar](Calendar)** (`Ctrl+2`) — the five arrangements, sweeping empty time into an
+  appointment of the length you want, the arrow keys, invitations, and printing.
+- **[People](People)** (`Ctrl+3`) — the five views, the alphabet index, Select Names,
+  contact groups, linking duplicates, and what Activities can and cannot find.
+- **[Tasks](Tasks)** (`Ctrl+4`) — the three views, the arrangement gallery, flagged mail as
+  to-dos, and recurring chores.
+- **[Notes](Notes)** (`Ctrl+5`) — a pad, and deliberately little else.
+- **[Journal](Journal)** (`Ctrl+8`) — the timeline, its six views, and the two things it does not
+  do.
+- **[Feeds](Feeds)** (`Ctrl+9`) — the RSS reader: boards, Read Later, mute filters, and reading
+  the publisher's page in place.
+
+## Reference
 
 - **[Keyboard shortcuts](Keyboard-shortcuts)** — every shortcut the application ships with,
   by window and by module, and the keys each surface answers itself: the arrows through a
