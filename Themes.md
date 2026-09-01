@@ -1,7 +1,6 @@
 Mailbox ships four built-in themes and treats everything beyond them as a small text file
-you can write, generate, import, browse for, or share. The full reference lives in the
-repository at [`docs/themes.md`](https://github.com/codingncaffeine/Mailbox/blob/main/docs/themes.md);
-this page is the short version, and the honest words about community themes.
+you can write, generate, import, browse for, or share. This page is the reference, and the
+honest words about community themes.
 
 ## The two rules
 
