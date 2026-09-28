@@ -1,6 +1,6 @@
 **Mailbox** is a desktop mail client for Linux: Mail, Calendar, People, Tasks, Notes,
-Journal and Feeds in one application, over open protocols only — IMAP, POP3, SMTP, CalDAV,
-CardDAV — with everything stored locally and no service behind it.
+Journal, Feeds and Weather in one application, over open protocols only — IMAP, POP3, SMTP,
+CalDAV, CardDAV — with everything stored locally and no service behind it.
 
 The [README](https://github.com/codingncaffeine/Mailbox#readme) carries the full feature
 set, the build instructions and the packaging story. Releases ship a self-contained tarball
@@ -25,6 +25,9 @@ actually go looking for.
   do.
 - **[Feeds](Feeds)** (`Ctrl+9`) — the RSS reader: boards, Read Later, mute filters, and reading
   the publisher's page in place.
+- **[Weather](Weather)** (`Ctrl+0`) — forecasts for the places you keep, found by city or zip
+  code: warnings and the forecasters' discussion in the US, air quality, a map played through
+  time, and the next three days on the calendar.
 
 ## Reference
 

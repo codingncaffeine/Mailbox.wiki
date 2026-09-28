@@ -57,6 +57,14 @@ An appointment's reminder fires whether or not the Calendar module is open, and 
 the window is showing — the queue runs behind the application. Options › Calendar sets the
 default; each appointment can say otherwise.
 
+## The weather
+
+Beside the date, the toolbar shows the weather for one of your places, as the reference draws it:
+the next three days, each a picture beside the day and its high and low. The place is home until
+you pick another from the list under its name, which also adds a location or opens the
+[Weather](Weather) module; pressing a day opens that place there. The strip appears once you have
+a weather place, and Options › Calendar › *Show a Weather bar on the calendar* turns it off.
+
 ## Where things are
 
 - **Adding a calendar**: File › Account Settings › Internet Calendars for a subscription, or the

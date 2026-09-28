@@ -1,7 +1,7 @@
 # Keyboard shortcuts
 
 Every shortcut Mailbox ships with. **This page is generated** from the command
-catalogue by `tools/export-shortcuts.sh`, so it says what the application does rather
+catalog by `tools/export-shortcuts.sh`, so it says what the application does rather
 than what somebody remembered it doing — edit the commands, not the page.
 
 All of these can be changed: **Options › Customize Ribbon › Keyboard shortcuts:
@@ -26,6 +26,7 @@ than chords, and every one of them can be given one.
 | `Ctrl+5` | Notes | Switch to Notes. |
 | `Ctrl+3` | People | Switch to People. |
 | `Ctrl+4` | Tasks | Switch to Tasks. |
+| `Ctrl+0` | Weather | Switch to Weather. |
 | `F1` | Help | Open the manual. |
 | `Shift+?`, `?` | Keyboard Shortcuts | Show every command and the key that runs it. |
 | `Ctrl+Shift+V` | Move | Move the selected items to a folder. |
@@ -115,6 +116,12 @@ than chords, and every one of them can be given one.
 | Shortcut | Command | What it does |
 | --- | --- | --- |
 | `Delete` | Delete | Delete the selected article. |
+
+### Weather
+
+| Shortcut | Command | What it does |
+| --- | --- | --- |
+| `Ctrl+N` | Add Location | Add a place by its name or its zip code. |
 
 ## The compose window
 

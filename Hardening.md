@@ -111,18 +111,30 @@ nothing; your keyring tool (e.g. KWalletManager, Seahorse) shows the entries.
 
 ## Layer 5 — what leaves the machine
 
-- No telemetry, no crash reporting, no phoning home. The one outbound feature that is not
-  your mail — the update check
+- No telemetry, no crash reporting, no phoning home. The update check
   ([`UpdateCheck.cs`](https://github.com/codingncaffeine/Mailbox/blob/v0.6.0/src/Mailbox.App/UpdateCheck.cs))
-  — is **off by default** and asks GitHub for a version number when you turn it on.
+  is **off by default** and asks GitHub for a version number when you turn it on.
+- The Weather module asks for nothing until you add a place. Then it asks the public services
+  directly from your machine, with no account and no key: Open-Meteo for the place search (what
+  you type into Add Location), the forecasts and air quality, the US National Weather Service for
+  warnings and the forecasters' discussion, and NOAA nowCOAST and Environment and Climate Change
+  Canada's GeoMet for the map. They are told the place's coordinates — for the map, the area in
+  view; for the discussion, the office that covers it — and a User-Agent naming Mailbox, its
+  version and its repository, as the Weather Service asks; nothing about you. A US zip code
+  is also looked up in a list inside the application, which sends nothing. *Work Offline* stops
+  the scheduled updates and every forecast refresh; the map's pictures and a search you type into
+  Add Location are still asked for while it is on
+  ([`WeatherReceiver.cs`](https://github.com/codingncaffeine/Mailbox/blob/v0.6.5/src/Mailbox.Protocols/WeatherReceiver.cs),
+  [`MapLayers.cs`](https://github.com/codingncaffeine/Mailbox/blob/v0.6.5/src/Mailbox.Core/Weather/MapLayers.cs)).
 - Remote images, when you allow a sender, are fetched through one controlled HTTP client —
   the same one whose refusals the bar reports — never by the engine on its own initiative.
 - DKIM verification resolves selector records through the resolver; signatures are checked
   as mail arrives, never as it is drawn, so drawing a message causes no lookups
   (the receiver owns the verifier: [`App.axaml.cs#L731-L734`](https://github.com/codingncaffeine/Mailbox/blob/v0.6.0/src/Mailbox.App/App.axaml.cs#L731-L734)).
 
-**Check it yourself:** run the application with no accounts configured and watch `ss -tp` —
-nothing connects. Add an account: the connections are your mail servers.
+**Check it yourself:** run the application with no accounts and no weather places configured and
+watch `ss -tp` — nothing connects. Add an account: the connections are your mail servers. Add a
+weather place: the connections are the weather services above.
 
 ## Layer 6 — the store, the logs, and what they never contain
 
